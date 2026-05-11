@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakarta Demo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="hero">
+    <section class="panel">
+        <p class="eyebrow">Jakarta EE + Maven</p>
+        <h1 id="title">Loading demo...</h1>
+        <p id="message" class="lead">The frontend is waiting for the backend response.</p>
+
+        <div class="meta">
+            <div class="meta-card">
+                <span class="label">Stack</span>
+                <strong id="stack">Fetching...</strong>
+            </div>
+            <div class="meta-card">
+                <span class="label">Date</span>
+                <strong id="date">Fetching...</strong>
+            </div>
+            <div class="meta-card">
+                <span class="label">Guestbook Entries</span>
+                <strong id="guestbookEntries">Fetching...</strong>
+            </div>
+            <div class="meta-card">
+                <span class="label">Showcase Items</span>
+                <strong id="showcaseItems">Fetching...</strong>
+            </div>
+            <div class="meta-card">
+                <span class="label">Ready Items</span>
+                <strong id="readyShowcaseItems">Fetching...</strong>
+            </div>
+        </div>
+
+        <div id="moduleTags" class="module-tags" aria-label="Modules"></div>
+
+        <div class="actions">
+            <button id="reloadButton" type="button">Reload dashboard</button>
+            <button id="resetDemoButton" type="button">Reset demo</button>
+            <a class="console-link" href="h2-console" target="_blank" rel="noreferrer">Open H2 Console</a>
+        </div>
+        <div class="jdbc-bubble" aria-label="H2 JDBC URL">
+            <div class="jdbc-bubble-head">
+                <span class="jdbc-bubble-label">H2 JDBC URL</span>
+                <div class="jdbc-bubble-actions">
+                    <span id="jdbcCopyStatus" class="jdbc-bubble-hint">Copy this into the H2 console</span>
+                    <button id="copyJdbcButton" class="secondary-button" type="button">Copy URL</button>
+                </div>
+            </div>
+            <code id="h2JdbcUrl" class="jdbc-bubble-value">Loading...</code>
+        </div>
+
+        <section class="guestbook">
+            <div class="section-heading">
+                <p class="eyebrow">Persistence Demo</p>
+                <h2>Guestbook entries</h2>
+            </div>
+
+            <form id="entryForm" class="entry-form">
+                <label>
+                    <span class="label">Name</span>
+                    <input id="authorInput" name="author" type="text" maxlength="40" placeholder="Your name" required>
+                </label>
+
+                <label>
+                    <span class="label">Message</span>
+                    <textarea id="messageInput" name="message" maxlength="240" rows="4"
+                              placeholder="Write a short message" required></textarea>
+                </label>
+
+                <button id="submitButton" type="submit">Save entry</button>
+            </form>
+
+            <p id="formStatus" class="form-status" aria-live="polite"></p>
+
+            <ul id="entriesList" class="entries-list">
+                <li class="entry-card muted">Loading entries...</li>
+            </ul>
+        </section>
+
+        <section class="showcase">
+            <div class="section-heading">
+                <p class="eyebrow">Second Domain</p>
+                <h2>Showcase board</h2>
+            </div>
+
+            <p class="lead section-lead">Move showcase cards through a tiny workflow to make the demo feel more like a real modular monolith.</p>
+
+            <div class="workflow-diagram" aria-label="Showcase workflow">
+                <span class="workflow-step status-discovery">DISCOVERY</span>
+                <span class="workflow-arrow" aria-hidden="true">→</span>
+                <span class="workflow-step status-in_progress">IN_PROGRESS</span>
+                <span class="workflow-arrow" aria-hidden="true">→</span>
+                <span class="workflow-step status-ready">READY</span>
+                <span class="workflow-arrow workflow-loop" aria-hidden="true">↺</span>
+                <span class="workflow-loop-label">READY stays READY</span>
+            </div>
+
+            <div class="showcase-actions">
+                <button id="resetShowcaseButton" type="button">Reset board</button>
+            </div>
+
+            <ul id="showcaseList" class="showcase-list">
+                <li class="showcase-card muted">Loading showcase items...</li>
+            </ul>
+        </section>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+CREATE SEQUENCE guestbook_seq START WITH 1 INCREMENT BY 1;
+
+CREATE TABLE guestbook_entries (
+    id BIGINT NOT NULL PRIMARY KEY,
+    author VARCHAR(40) NOT NULL,
+    message VARCHAR(240) NOT NULL,
+    createdAt TIMESTAMP NOT NULL
+);
+
+CREATE SEQUENCE showcase_seq START WITH 1 INCREMENT BY 1;
+
+CREATE TABLE showcase_items (
+    id BIGINT NOT NULL PRIMARY KEY,
+    moduleName VARCHAR(40) NOT NULL,
+    title VARCHAR(80) NOT NULL,
+    summary VARCHAR(240) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    createdAt TIMESTAMP NOT NULL
+);

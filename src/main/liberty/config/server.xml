@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="Jakarta Demo Server">
+    <featureManager>
+        <feature>webProfile-10.0</feature>
+    </featureManager>
+
+    <library id="h2-library">
+        <fileset dir="${shared.resource.dir}" includes="h2-*.jar"/>
+    </library>
+
+    <dataSource id="DefaultDataSource" jndiName="jdbc/jakartaDemoDb"
+                type="javax.sql.ConnectionPoolDataSource">
+        <jdbcDriver libraryRef="h2-library"
+                    javax.sql.ConnectionPoolDataSource="org.h2.jdbcx.JdbcDataSource"/>
+        <properties URL="jdbc:h2:file:${server.output.dir}/jakartademo-db-flyway-${default_http_port}${h2_url_suffix}"
+                    user="sa"
+                    password=""/>
+    </dataSource>
+
+    <httpEndpoint id="defaultHttpEndpoint"
+                  httpPort="${default_http_port}"
+                  httpsPort="${default_https_port}"/>
+
+    <webApplication location="${application_location}" contextRoot="/"/>
+</server>
